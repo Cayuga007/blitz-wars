@@ -5,6 +5,7 @@ const SERVER_PORT = 1027
 const SERVER_IP = "127.0.0.1"
 
 
+@export var main_menu: MainMenu
 @export var arena_scene: PackedScene
 @export var player_character_prefab: PackedScene
 
@@ -15,30 +16,36 @@ func _ready() -> void:
 		become_host()
 		spawn_arena()
 	
-	$Menu/HostButton.pressed.connect(_on_host_button_pressed)
-	$Menu/JoinButton.pressed.connect(_on_join_button_pressed)
+	main_menu.host_button_pressed.connect(_on_host_button_pressed)
+	main_menu.join_button_pressed.connect(_on_join_button_pressed)
 
 
 func _on_host_button_pressed() -> void:
 	become_host()
 	spawn_arena()
 	add_player()
-	$Menu.hide()
+	main_menu.hide()
 
 
 func _on_join_button_pressed() -> void:
 	var peer = ENetMultiplayerPeer.new()
 	peer.create_client(SERVER_IP, SERVER_PORT)
 	multiplayer.multiplayer_peer = peer
-	$Menu.hide()
+	main_menu.hide()
 
 
 func become_host() -> void:
 	var peer = ENetMultiplayerPeer.new()
-	peer.create_server(SERVER_PORT)
+	var error = peer.create_server(SERVER_PORT)
+	if error != OK:
+		print("Failed to start server: ", error)
+		return
+	
 	multiplayer.multiplayer_peer = peer
-	multiplayer.peer_connected.connect(add_player)
-	multiplayer.peer_disconnected.disconnect(delete_player)
+	if not multiplayer.peer_connected.is_connected(add_player):
+		multiplayer.peer_connected.connect(add_player)
+	if not multiplayer.peer_disconnected.is_connected(delete_player):
+		multiplayer.peer_disconnected.connect(delete_player)
 
 
 func spawn_arena() -> void:

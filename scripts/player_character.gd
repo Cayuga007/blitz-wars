@@ -4,8 +4,17 @@ class_name PlayerCharacter extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-@onready var pivot: Node3D = $CameraOrigin
+@export var pivot: Node3D
+@export var camera: Camera3D
 @export var sensitivity = 0.5
+
+
+func _enter_tree() -> void:
+	set_multiplayer_authority(name.to_int())
+
+
+func _ready() -> void:
+	camera.current = is_multiplayer_authority()
 
 
 func _input(event: InputEvent) -> void:
@@ -13,6 +22,8 @@ func _input(event: InputEvent) -> void:
 		rotate_y(deg_to_rad(-event.relative.x * sensitivity))
 		pivot.rotate_x(deg_to_rad(-event.relative.y * sensitivity))
 		pivot.rotation.x = clamp(pivot.rotation.x, deg_to_rad(-90), deg_to_rad(45))
+	elif Input.is_action_just_pressed("pause"):
+		pass
 
 
 func _physics_process(delta: float) -> void:

@@ -10,8 +10,18 @@
 radius = 0.1
 height = 0.4
 
-[node name="PlayerCharacter" type="CharacterBody3D" unique_id=17295786]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_bg8ar"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="PlayerCharacter" type="CharacterBody3D" unique_id=17295786 node_paths=PackedStringArray("pivot", "camera")]
 script = ExtResource("1_bg8ar")
+pivot = NodePath("CameraOrigin")
+camera = NodePath("CameraOrigin/SpringArm3D/Camera3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1863192266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -33,3 +43,6 @@ spring_length = 4.0
 margin = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="CameraOrigin/SpringArm3D" unique_id=180279525]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=865881498]
+replication_config = SubResource("SceneReplicationConfig_bg8ar")

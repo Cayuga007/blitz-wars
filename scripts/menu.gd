@@ -11,5 +11,5 @@ signal join_button_pressed
 
 
 func _ready() -> void:
-	host_button.pressed.connect(func(): host_button_pressed)
-	join_button.pressed.connect(func(): join_button_pressed)
+	host_button.pressed.connect(func(): host_button_pressed.emit())
+	join_button.pressed.connect(func(): join_button_pressed.emit())

@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://dgaws2u77r4bx" path="res://prefabs/player_character.tscn" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bpfg0stsh27i2" path="res://scripts/menu.gd" id="4_jyhfs"]
 
-[node name="Main" type="Node3D" unique_id=968174794]
+[node name="Main" type="Node3D" unique_id=968174794 node_paths=PackedStringArray("main_menu")]
 script = ExtResource("1_o5qli")
+main_menu = NodePath("MainMenu")
 arena_scene = ExtResource("2_0wfyh")
 player_character_prefab = ExtResource("3_sugp2")
 
