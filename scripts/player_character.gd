@@ -4,7 +4,7 @@ class_name PlayerCharacter extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-@onready var pivot = $CameraOrigin
+@onready var pivot: Node3D = $CameraOrigin
 @export var sensitivity = 0.5
 
 

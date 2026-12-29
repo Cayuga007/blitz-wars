@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dgaws2u77r4bx"]
+
+[ext_resource type="Script" uid="uid://ig0y3i0qiy7n" path="res://scripts/player_character.gd" id="1_bg8ar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wl4x5"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_e05a3"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_olpmc"]
+radius = 0.1
+height = 0.4
+
+[node name="PlayerCharacter" type="CharacterBody3D" unique_id=17295786]
+script = ExtResource("1_bg8ar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1863192266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_wl4x5")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=2011807989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_e05a3")
+
+[node name="Nose" type="MeshInstance3D" parent="." unique_id=1301349549]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.5, -0.5)
+mesh = SubResource("CapsuleMesh_olpmc")
+
+[node name="CameraOrigin" type="Node3D" parent="." unique_id=598533102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraOrigin" unique_id=1268837446]
+spring_length = 4.0
+margin = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="CameraOrigin/SpringArm3D" unique_id=180279525]
