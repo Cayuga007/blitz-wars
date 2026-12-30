@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cyjh7sq6y0rxg"]
+
+[ext_resource type="Script" uid="uid://bpfg0stsh27i2" path="res://scripts/main_menu.gd" id="1_1n3ne"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=220428106 node_paths=PackedStringArray("login_fields", "play_options", "drop_in_button", "host_button", "join_button", "back_button")]
+script = ExtResource("1_1n3ne")
+login_fields = NodePath("LoginFields")
+play_options = NodePath("PlayOptions")
+drop_in_button = NodePath("PlayOptions/DropInButton")
+host_button = NodePath("PlayOptions/HostButton")
+join_button = NodePath("PlayOptions/JoinButton")
+back_button = NodePath("BackButton")
+
+[node name="LoginFields" type="VBoxContainer" parent="." unique_id=1968898614]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -103.5
+offset_top = -50.5
+offset_right = 103.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Username" type="HBoxContainer" parent="LoginFields" unique_id=1187456375]
+layout_mode = 2
+
+[node name="UsernameLabel" type="Label" parent="LoginFields/Username" unique_id=1905030108]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Username"
+
+[node name="UsernameLineEdit" type="LineEdit" parent="LoginFields/Username" unique_id=1126851872]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="Password" type="HBoxContainer" parent="LoginFields" unique_id=1088792520]
+layout_mode = 2
+
+[node name="PasswordLabel" type="Label" parent="LoginFields/Password" unique_id=1725956727]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Password"
+
+[node name="PasswordLineEdit" type="LineEdit" parent="LoginFields/Password" unique_id=1511193532]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="LoginButton" type="Button" parent="LoginFields" unique_id=117918222]
+layout_mode = 2
+text = "Log in"
+
+[node name="PlayOptions" type="VBoxContainer" parent="." unique_id=1666079112]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -77.0
+offset_right = 125.0
+offset_bottom = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DropInButton" type="Button" parent="PlayOptions" unique_id=1592490340]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Drop In"
+
+[node name="HostButton" type="Button" parent="PlayOptions" unique_id=1522725254]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Host"
+
+[node name="JoinButton" type="Button" parent="PlayOptions" unique_id=1575865742]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Join"
+
+[node name="BackButton" type="Button" parent="." unique_id=1985360837]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 45.0
+grow_vertical = 0
+text = "Back"

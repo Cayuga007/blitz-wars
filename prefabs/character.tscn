@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgaws2u77r4bx"]
 
-[ext_resource type="Script" uid="uid://ig0y3i0qiy7n" path="res://scripts/player_character.gd" id="1_bg8ar"]
+[ext_resource type="Script" uid="uid://ig0y3i0qiy7n" path="res://scripts/character.gd" id="1_cs6s8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wl4x5"]
 
@@ -18,8 +18,8 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="PlayerCharacter" type="CharacterBody3D" unique_id=17295786 node_paths=PackedStringArray("pivot", "camera")]
-script = ExtResource("1_bg8ar")
+[node name="Character" type="CharacterBody3D" unique_id=17295786 node_paths=PackedStringArray("pivot", "camera")]
+script = ExtResource("1_cs6s8")
 pivot = NodePath("CameraOrigin")
 camera = NodePath("CameraOrigin/SpringArm3D/Camera3D")
 
