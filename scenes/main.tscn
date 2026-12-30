@@ -6,6 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://cyjh7sq6y0rxg" path="res://prefabs/main_menu.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://bfid6ikv1dwos" path="res://scripts/managers/player_manager.gd" id="5_tbgi4"]
 [ext_resource type="Script" uid="uid://cueccahsgefdb" path="res://scripts/managers/match_manager.gd" id="5_tefeu"]
+[ext_resource type="Shader" uid="uid://dahwomfy6trwy" path="res://resources/shaders/explosion_cloud_shader.tres" id="7_o6xl0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pai4h"]
+render_priority = 0
+shader = ExtResource("7_o6xl0")
+shader_parameter/Speed = Vector2(0, 0.5)
+shader_parameter/Intensity = 0.1
+shader_parameter/disappear_amount = 0.3600000171
+shader_parameter/explosion_color = Color(0.888601, 0.422397, 0.197777, 1)
+shader_parameter/explosion_amount = 0.34000001615
+
+[sub_resource type="SphereMesh" id="SphereMesh_tq21r"]
 
 [node name="Main" type="Node" unique_id=1961877585 node_paths=PackedStringArray("player_manager", "match_manager", "main_menu")]
 script = ExtResource("1_o5qli")
@@ -26,3 +38,7 @@ arena_scene = ExtResource("2_0wfyh")
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=2034869458]
 _spawnable_scenes = PackedStringArray("uid://do5xptm7q2l7l", "uid://dgaws2u77r4bx")
 spawn_path = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1432765948]
+material_override = SubResource("ShaderMaterial_pai4h")
+mesh = SubResource("SphereMesh_tq21r")
