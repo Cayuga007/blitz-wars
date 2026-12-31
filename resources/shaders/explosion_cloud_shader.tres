@@ -11,19 +11,19 @@ linked_parent_graph_frame = 10
 texture = ExtResource("1_c828s")
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_atiil"]
-size = Vector2(744.00024, 495.00006)
+size = Vector2(776, 182)
 title = "Smoke"
 attached_nodes = PackedInt32Array(1, 2)
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_22ae5"]
-size = Vector2(976.0006, 1458.0005)
+size = Vector2(976, 982)
 title = "Emissive Explosion"
 tint_color_enabled = true
 tint_color = Color(0.703125, 0.573349, 0.184021, 0.75)
 attached_nodes = PackedInt32Array(6, 5, 8, 7, 4, 3, 19)
 
 [sub_resource type="VisualShaderNodeFrame" id="VisualShaderNodeFrame_vmgb1"]
-size = Vector2(1024.0001, 673)
+size = Vector2(1056, 602)
 title = "Dissolver"
 tint_color_enabled = true
 attached_nodes = PackedInt32Array(13, 17, 18, 21, 20)
