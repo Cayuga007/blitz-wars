@@ -2,8 +2,11 @@
 
 [ext_resource type="Material" uid="uid://dfatn6c51u1rq" path="res://resources/materials/explosion_shader_material.tres" id="1_eiffk"]
 [ext_resource type="Shader" uid="uid://mp6276udblnv" path="res://resources/shaders/explosion_streak_shader.tres" id="2_ex6e8"]
+[ext_resource type="Texture2D" uid="uid://bcoi45odp0k5b" path="res://assets/textures/burst_flash.png" id="3_jglkq"]
 [ext_resource type="Texture2D" uid="uid://cs623iwssuwpg" path="res://assets/textures/flash.png" id="3_m5uib"]
+[ext_resource type="Script" uid="uid://cj5dm3inaq03s" path="res://scripts/play_particles.gd" id="4_e6or6"]
 [ext_resource type="ArrayMesh" uid="uid://dyj5a35stpjq5" path="res://assets/models/plane.obj" id="4_jglkq"]
+[ext_resource type="Texture2D" uid="uid://nv8kdlo22h3r" path="res://assets/textures/embers.png" id="5_axe8f"]
 [ext_resource type="Texture2D" uid="uid://cb74ontr0n4l8" path="res://assets/textures/cone.png" id="5_e6or6"]
 [ext_resource type="ArrayMesh" uid="uid://gm24hw0so5mp" path="res://assets/models/cone.obj" id="6_axe8f"]
 
@@ -140,6 +143,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("flash:emitting")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_gqmmt"]
 resource_name = "explosion_init"
@@ -199,10 +214,94 @@ _data = {
 &"explosion_init": SubResource("Animation_gqmmt")
 }
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1arl"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("3_jglkq")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Gradient" id="Gradient_xav1n"]
+colors = PackedColorArray(0.8057841, 0.45090908, 5.7756904e-07, 1, 0.6755825, 0.2716998, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eryyw"]
+gradient = SubResource("Gradient_xav1n")
+
+[sub_resource type="Curve" id="Curve_adlnp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_l2bn5"]
+curve = SubResource("Curve_adlnp")
+
+[sub_resource type="Curve" id="Curve_c2pw7"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 5.505618), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_lydvk"]
+curve = SubResource("Curve_c2pw7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rttvn"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_lydvk")
+color_ramp = SubResource("GradientTexture1D_eryyw")
+emission_curve = SubResource("CurveTexture_l2bn5")
+
+[sub_resource type="QuadMesh" id="QuadMesh_nf4ld"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_kdpwg"]
 size = Vector3(25, 1, 25)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hf1t2"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ftflx"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("5_axe8f")
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_l0772"]
+_data = [Vector2(0, 0.4044944), 0.0, -1.3022181, 0, 0, Vector2(1, 0), -1.0345408, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_bscbw"]
+curve = SubResource("Curve_l0772")
+
+[sub_resource type="Curve" id="Curve_e6or6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_utdu8"]
+curve = SubResource("Curve_e6or6")
+
+[sub_resource type="Curve" id="Curve_0tffx"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5617976), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_rhfda"]
+curve = SubResource("Curve_0tffx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1134i"]
+use_rotation_3d = true
+rotation_3d_min = Vector3(0, 0, 0)
+rotation_3d_max = Vector3(0, 0, 360)
+direction = Vector3(0, 0, 0)
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_rhfda")
+alpha_curve = SubResource("CurveTexture_bscbw")
+emission_curve = SubResource("CurveTexture_utdu8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_tpvcw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3f3uw"]
 transparency = 1
 blend_mode = 1
 cull_mode = 2
@@ -211,21 +310,38 @@ vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 albedo_texture = ExtResource("5_e6or6")
 
-[sub_resource type="Curve" id="Curve_l0772"]
+[sub_resource type="Curve" id="Curve_goety"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.1036222, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_bscbw"]
-curve = SubResource("Curve_l0772")
+[sub_resource type="CurveTexture" id="CurveTexture_x31ai"]
+curve = SubResource("Curve_goety")
 
-[sub_resource type="Curve" id="Curve_4uw8o"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.9955752, 0.9662922), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_v3uy4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_r6onh"]
+curve = SubResource("Curve_v3uy4")
+
+[sub_resource type="Curve" id="Curve_wtbqt"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.48314613), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_fonab"]
-curve = SubResource("Curve_4uw8o")
+[sub_resource type="Curve" id="Curve_kdpwg"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.516854), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1134i"]
+[sub_resource type="Curve" id="Curve_uqspp"]
+_data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_qgtb7"]
+curve_x = SubResource("Curve_wtbqt")
+curve_y = SubResource("Curve_kdpwg")
+curve_z = SubResource("Curve_uqspp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_etnnv"]
 use_rotation_3d = true
 rotation_3d_min = Vector3(0, 0, 0)
 rotation_3d_max = Vector3(0, 0, 360)
@@ -233,8 +349,9 @@ direction = Vector3(0, 0, 0)
 gravity = Vector3(0, 0, 0)
 scale_min = 0.19999999
 scale_max = 0.19999999
-scale_curve = SubResource("CurveTexture_fonab")
-alpha_curve = SubResource("CurveTexture_bscbw")
+scale_curve = SubResource("CurveXYZTexture_qgtb7")
+alpha_curve = SubResource("CurveTexture_x31ai")
+emission_curve = SubResource("CurveTexture_r6onh")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqspp"]
 transparency = 1
@@ -252,58 +369,90 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_5w20s"]
 curve = SubResource("Curve_qgtb7")
 
-[sub_resource type="Curve" id="Curve_cefwy"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.85398227, 0.23595512), 0.0, 0.0, 0, 0]
+[sub_resource type="Curve" id="Curve_eiffk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="CurveTexture" id="CurveTexture_s71ng"]
+curve = SubResource("Curve_eiffk")
+
+[sub_resource type="Curve" id="Curve_ex6e8"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.1460675), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_7vk6j"]
-curve = SubResource("Curve_cefwy")
+[sub_resource type="Curve" id="Curve_m5uib"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.10112369), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_jglkq"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.08988774), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_28bgn"]
+curve_x = SubResource("Curve_ex6e8")
+curve_y = SubResource("Curve_m5uib")
+curve_z = SubResource("Curve_jglkq")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yvapp"]
-angle_min = 1.0728835e-05
-angle_max = 1.0728835e-05
+particle_flag_rotate_y = true
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+angle_min = 180.00002
+angle_max = 180.00002
 direction = Vector3(0, 0, -1)
 spread = 0.0
-initial_velocity_min = 1.5
-initial_velocity_max = 1.5
+initial_velocity_min = 0.7
+initial_velocity_max = 0.7
 gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_7vk6j")
+scale_curve = SubResource("CurveXYZTexture_28bgn")
 alpha_curve = SubResource("CurveTexture_5w20s")
+emission_curve = SubResource("CurveTexture_s71ng")
 
-[sub_resource type="Animation" id="Animation_eiffk"]
-resource_name = "Muzzle Flash"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("cone:emitting")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.18),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("plane:emitting")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.18),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-
-[sub_resource type="Animation" id="Animation_ex6e8"]
+[sub_resource type="Animation" id="Animation_cefwy"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("cone:emitting")
+tracks/0/path = NodePath("Muzzle flash/blur:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Muzzle flash/cone:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Muzzle flash/plane:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_yvapp"]
+resource_name = "muzzle flash"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Muzzle flash/blur:emitting")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -315,7 +464,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("plane:emitting")
+tracks/1/path = NodePath("Muzzle flash/cone:emitting")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -324,11 +473,23 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Muzzle flash/plane:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_m5uib"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hf1t2"]
 _data = {
-&"Muzzle Flash": SubResource("Animation_eiffk"),
-&"RESET": SubResource("Animation_ex6e8")
+&"RESET": SubResource("Animation_cefwy"),
+&"muzzle flash": SubResource("Animation_yvapp")
 }
 
 [node name="DevGym" type="Node3D" unique_id=39735963]
@@ -353,6 +514,7 @@ process_material = SubResource("ParticleProcessMaterial_0tffx")
 draw_pass_1 = SubResource("SphereMesh_goety")
 
 [node name="streaks" type="GPUParticles3D" parent="Explosion" unique_id=853196937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45540196, 0)
 material_override = SubResource("ShaderMaterial_x31ai")
 lifetime = 0.4
 one_shot = true
@@ -368,31 +530,63 @@ libraries/ = SubResource("AnimationLibrary_wtbqt")
 light_color = Color(0.9523054, 0.5486909, 3.85046e-07, 1)
 light_energy = 20.0
 
+[node name="flash" type="GPUParticles3D" parent="Explosion" unique_id=93621668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45467114, 0)
+material_override = SubResource("StandardMaterial3D_n1arl")
+amount = 1
+lifetime = 0.05
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_rttvn")
+draw_pass_1 = SubResource("QuadMesh_nf4ld")
+
 [node name="floor" type="MeshInstance3D" parent="." unique_id=922821361]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.53136206, 0)
 mesh = SubResource("BoxMesh_kdpwg")
 
 [node name="Muzzle flash" type="Node3D" parent="." unique_id=1933171081]
+script = ExtResource("4_e6or6")
+delays = {
+&"blur": 0.0,
+&"cone": 0.0,
+&"plane": 0.0
+}
 
-[node name="cone" type="GPUParticles3D" parent="Muzzle flash" unique_id=1925341548]
-transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 0.6148417, 0.011293173)
-material_override = SubResource("StandardMaterial3D_hf1t2")
+[node name="blur" type="GPUParticles3D" parent="Muzzle flash" unique_id=1539474722]
+transform = Transform3D(0.99999386, -0.00082302355, -0.0034067885, 0.00087553787, 0.9998804, 0.015443293, 0.0033936722, -0.015446181, 0.99987495, -5.375117e-08, 0.6154762, 0.022586346)
+material_override = SubResource("StandardMaterial3D_ftflx")
+emitting = false
 amount = 1
 lifetime = 0.24
+one_shot = true
 explosiveness = 1.0
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_1134i")
+draw_pass_1 = SubResource("QuadMesh_tpvcw")
+
+[node name="cone" type="GPUParticles3D" parent="Muzzle flash" unique_id=1925341548]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 0.6148417, 0.011293173)
+material_override = SubResource("StandardMaterial3D_3f3uw")
+emitting = false
+amount = 1
+lifetime = 0.24
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_etnnv")
 draw_pass_1 = ExtResource("6_axe8f")
 
 [node name="plane" type="GPUParticles3D" parent="Muzzle flash" unique_id=1908954258]
-transform = Transform3D(1, -8.742278e-08, -8.742278e-08, -8.742278e-08, -1, 0, -8.742278e-08, 7.642742e-15, -1, 0, 0.6148417, 0.011293173)
+transform = Transform3D(-0.05, 0, 8.742278e-08, 0, 0.05, 0, -4.371139e-09, 0, -1, 0, 0.6148417, 0.011293173)
 material_override = SubResource("StandardMaterial3D_uqspp")
+emitting = false
 amount = 1
 lifetime = 0.3
+one_shot = true
 explosiveness = 0.8
 fixed_fps = 60
 process_material = SubResource("ParticleProcessMaterial_yvapp")
 draw_pass_1 = ExtResource("4_jglkq")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Muzzle flash" unique_id=536132535]
-libraries/ = SubResource("AnimationLibrary_m5uib")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Muzzle flash" unique_id=1146556744]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_hf1t2")

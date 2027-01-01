@@ -7,4 +7,4 @@ render_priority = 0
 shader = ExtResource("1_o6jay")
 shader_parameter/Speed = Vector2(0, 0.5)
 shader_parameter/Intensity = 0.1
-shader_parameter/explosion_color = Color(0.96566993, 0.34330878, 0, 1)
+shader_parameter/explosion_color = Color(0.9647059, 0.34509805, 0, 1)
